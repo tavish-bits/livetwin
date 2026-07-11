@@ -1,20 +1,5 @@
 # LiveTwin — WP1/WP2 core implementation
 
-**Status (July 2026):** battery testbed (synthetic; development + held-out
-validation Monte Carlo campaigns) and N-CMAPSS DS01 turbofan testbed
-(high-fidelity engine simulation under real recorded flight conditions,
-6 units, classical gas-path KF external baseline) complete; full Paper 1
-draft in `paper/paper.pdf` (12 pp).
-
-Held-out validation (frozen config, fresh seeds, `run_montecarlo.py --val`):
-headline results replicate — bias +0.010 vs +0.040 Ah, coverage 0.93, zero
-false alarms, 100% abrupt-fault detection; sensor-fault detection 80%
-(dev: 95%) — reported honestly as small-bias sensitivity near noise floor.
-Classical gas-path EKF baseline (same model/calibration): tracking 0.039%
-vs our 0.027%, but coverage 0.32 vs 0.96 and injected faults silently
-absorbed (0/6 detected, 3× health excursion) — the methodology gap the
-benchmark exists to measure.
-
 ## N-CMAPSS DS01 results (real flight data, leave-one-unit-out)
 
 Physics-structured gray-box twin (per-unit operating-point map + fleet
@@ -38,8 +23,6 @@ sensitivities → silently under-estimated degradation on every unit);
 δ↔channel mutual exclusion prevents limit cycles; flight-level aggregation
 substitutes structurally for the quarantine mechanism (null ablation) and
 removes within-flight residual autocorrelation from health updates.
-
----
 
 ## Battery testbed (WP1/WP2 original core)
 
@@ -82,67 +65,13 @@ sensor noise. Mean ± std across scenarios (`run_montecarlo.py`,
 | false alarms [/h] | — | 0.010 | **0.000** |
 | throughput | — | ~7900 steps/s | ~3000 steps/s (30× real time) |
 
-The identifiability headline (§8/§9 claim): without the discrepancy channel,
+The identifiability headline: without the discrepancy channel,
 OCV model error leaks into the capacity estimate (+0.038 Ah late bias, ~1.5%
 of nameplate, consistently across all 20 scenarios); with the channel the
 bias is 4.5× smaller, intervals are calibrated (0.95 vs 0.85) *and* narrower,
 and the learned d(s) matches the true OCV error to ~3 mV mean — the model
-error is *measured, not hidden* (`results/discrepancy_channel.png`).
+error is measured (`results/discrepancy_channel.png`).
 Single-scenario demo detail: `run_demo.py`, `results/metrics.json`.
-
-## Design findings worth carrying into Paper 1
-
-These emerged from ground-truth experiments and are exactly the §3/§8 open
-problems the plan targets:
-
-1. **Continuous discrepancy adaptation is unstable.** A slow positive-feedback
-   loop (health error → SOC error → residual → channel update → more health
-   error) lets d(s) steal degradation signal. Fix: the channel is frozen in
-   operation and reopens only when attribution says model inadequacy —
-   *attribution-gated adaptation* is the identifiability mechanism.
-2. **Commissioning must be open-loop.** Fitting d(s) on filtered residuals
-   lets the filter hide part of the model error in its state estimate first;
-   fitting on open-loop (coulomb-counting) residuals at nameplate health
-   recovers the true error shape. Commissioning also has to be short: the
-   asset degrades measurably within a few cycles, tilting d(s).
-3. **Basis/excitation separation.** The discrepancy basis is SOC-only and,
-   in operation, updates only at rest steps where the R0·I signature
-   vanishes — resistance drift structurally cannot leak into d(s).
-4. **Filter posteriors are overconfident under model error** (systematic, not
-   white). The ledger's rest-step innovation-excess term restores honest
-   intervals (Q coverage 0.36 → 0.95). Interval calibration must be a
-   first-class benchmark metric, as the plan argues.
-5. **Attribution needs a diagnosis window.** Classifying on pre-fault-dominated
-   windows at near-constant current mislabels events; collecting ~120 fresh
-   post-trigger samples spanning the duty cycle (pulses and rests) separates
-   slope-type (asset) from bias-type (sensor) signatures reliably.
-6. **Diagnosis requires quarantine.** An adaptive filter absorbs a sensor bias
-   into health states within tens of steps, reshaping the very innovations
-   the classifier needs — a half-absorbed bias regresses as a slope (asset)
-   signature. Dead-reckoning during the diagnosis window (measurement updates
-   suppressed, health and channel frozen) preserves the raw fault signature:
-   sensor-fault attribution went from 25% to 95% across the Monte Carlo
-   campaign, and health estimates no longer swing during misdiagnosis.
-7. **A rest-step CUSUM adds a cheap second detection channel.** At |I| ≈ 0 the
-   R0·I signature vanishes, so a CUSUM restricted to rest samples is
-   sensitive to sensor bias and OCV inadequacy while structurally blind to
-   resistance faults — useful excitation-based hypothesis separation for
-   free.
-
-## Known limitations (honest per §8)
-
-- Commissioning assumes nameplate health is correct (fresh asset). Joint
-  health + discrepancy identification at unknown initial health is open —
-  flagged for WP2 proper.
-- In the ~10–20 steps between fault onset and CUSUM trigger, health
-  adaptation briefly chases the bias before quarantine engages — bounded but
-  visible.
-- Regime-change detection sits at 85%: smaller amplitude shifts (×1.3) fall
-  under the 30% input-RMS threshold. Threshold vs sensitivity trade to sweep.
-- Q-sensitivity constant `G_Q` in the ledger is a testbed-specific estimate;
-  a time-varying sensitivity would tighten intervals further.
-- 20 scenarios, one testbed. Cross-asset generality (RQ5) still requires the
-  turbofan and bearing tasks.
 
 ## Usage
 
@@ -153,16 +82,3 @@ python run_montecarlo.py 0 20    # MC campaign (batchable: [start end))
 python run_montecarlo.py --aggregate && python plot_montecarlo.py
 python -m pytest tests/          # 10 tests: components, benchmark, identifiability
 ```
-
-## Documents
-
-- `docs/benchmark_protocol.md` — benchmark protocol v0.1 (Paper 1 evaluation
-  section draft, per plan §11.4).
-
-## Next steps (per plan §5/§11)
-
-Turbofan testbed (N-CMAPSS-aligned 0D cycle model with module-health
-parameters) as the flagship reference task — needs a decision on pyCycle vs
-in-house core, and N-CMAPSS data access; bearing testbed; WP3
-fusion-architecture comparison on top of the UQ ledger; scenario axis for
-wrong initial health (commissioning robustness).
