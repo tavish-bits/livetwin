@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Data (28 GB N-CMAPSS — download from NASA PCoE, see README) and caches
+data/
+cache/
+mc.log
+*.log
+
+# Manuscript and submission materials — not part of the code release
+paper/
+
+# Project-internal planning document
+05_ai_enabled_digital_twin_industrial_operations.md
+
+# Large per-unit tracking archives (regenerable via run_ncmapss.py)
+results/*.npz

@@ -1,0 +1,73 @@
+{
+  "static": {
+    "rmse_Q_Ah": 0.14394175043808907,
+    "rmse_R0_mOhm": 14.424509142855285,
+    "bias_Q_late_Ah": 0.22787416512474112,
+    "bias_R0_late_mOhm": -31.367033898305085,
+    "coverage90_Q": NaN,
+    "coverage90_R0": NaN,
+    "width90_Q_Ah": NaN,
+    "width90_R0_mOhm": NaN,
+    "detect_sensor_fault_delay_s": null,
+    "detect_regime_change_delay_s": null,
+    "detect_asset_fault_delay_s": null,
+    "false_alarms_per_hour": 0.0,
+    "n_false_alarms": 0,
+    "n_alarms_total": 0,
+    "wall_s": 0.1,
+    "steps_per_s": 150007.0
+  },
+  "ukf_nodisc": {
+    "rmse_Q_Ah": 0.06885753143003613,
+    "rmse_R0_mOhm": 1.8675966928296865,
+    "bias_Q_late_Ah": 0.029549854500187992,
+    "bias_R0_late_mOhm": -0.5204673523335068,
+    "coverage90_Q": 0.8548091348558093,
+    "coverage90_R0": 0.9899983330555092,
+    "width90_Q_Ah": 0.1624557971334265,
+    "width90_R0_mOhm": 4.7181700100794215,
+    "detect_sensor_fault_delay_s": 1610.0,
+    "detect_regime_change_delay_s": 870.0,
+    "detect_asset_fault_delay_s": 160.0,
+    "false_alarms_per_hour": 0.0,
+    "n_false_alarms": 0,
+    "n_alarms_total": 3,
+    "wall_s": 2.6,
+    "steps_per_s": 7338.0
+  },
+  "livetwin": {
+    "rmse_Q_Ah": 0.05371417068428348,
+    "rmse_R0_mOhm": 1.8561249158481439,
+    "bias_Q_late_Ah": 0.0002113739311219683,
+    "bias_R0_late_mOhm": -0.42812652067796914,
+    "coverage90_Q": 0.9488803689503806,
+    "coverage90_R0": 0.9832194254597989,
+    "width90_Q_Ah": 0.14856196765901117,
+    "width90_R0_mOhm": 4.291892282405974,
+    "detect_sensor_fault_delay_s": 210.0,
+    "detect_regime_change_delay_s": 870.0,
+    "detect_asset_fault_delay_s": 180.0,
+    "false_alarms_per_hour": 0.0,
+    "n_false_alarms": 0,
+    "n_alarms_total": 3,
+    "wall_s": 6.2,
+    "steps_per_s": 3042.0
+  },
+  "_events": [
+    {
+      "kind": "sensor_fault",
+      "step": 8498,
+      "detail": "+20 mV bias for 150 steps in cycle 22"
+    },
+    {
+      "kind": "regime_change",
+      "step": 13286,
+      "detail": "duty-cycle amplitude x1.6 from cycle 35"
+    },
+    {
+      "kind": "asset_fault",
+      "step": 15531,
+      "detail": "R0 jump +18 mOhm at cycle 45"
+    }
+  ]
+}

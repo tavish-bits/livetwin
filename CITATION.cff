@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+title: >-
+  LiveTwin: identifiability-preserving synchronization and uncertainty
+  decomposition for hybrid digital twins
+message: If you use this software or the benchmark protocol, please cite it.
+type: software
+authors:
+  - family-names: Pattanayak
+    given-names: Tavish
+    affiliation: BITS Pilani, Dubai Campus
+    email: tpattanayak@dubai.bits-pilani.ac.in
+version: 0.1.0
+date-released: 2026-07-07
+license: MIT
