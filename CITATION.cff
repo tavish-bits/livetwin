@@ -9,6 +9,14 @@ authors:
     given-names: Tavish
     affiliation: BITS Pilani, Dubai Campus
     email: tpattanayak@dubai.bits-pilani.ac.in
+doi: 10.5281/zenodo.21308350
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.21308350
+    description: Concept DOI (all versions; resolves to the latest release)
+  - type: doi
+    value: 10.5281/zenodo.21308351
+    description: Version DOI for v0.1.0
 version: 0.1.0
-date-released: 2026-07-07
+date-released: 2026-07-11
 license: MIT

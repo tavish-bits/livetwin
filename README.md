@@ -1,5 +1,14 @@
 # LiveTwin — WP1/WP2 core implementation
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.21308350.svg)](https://doi.org/10.5281/zenodo.21308350)
+
+## Citing
+
+If you use this software or the benchmark protocol, please cite it via the
+all-versions DOI [10.5281/zenodo.21308350](https://doi.org/10.5281/zenodo.21308350)
+(v0.1.0: [10.5281/zenodo.21308351](https://doi.org/10.5281/zenodo.21308351));
+citation metadata is in `CITATION.cff`.
+
 **Status (July 2026):** battery testbed (synthetic; development + held-out
 validation Monte Carlo campaigns) and N-CMAPSS DS01 turbofan testbed
 (high-fidelity engine simulation under real recorded flight conditions,
